@@ -1,0 +1,8 @@
+/pages/about-me      /about         301
+/pages/contact       /contact       301
+/blogs/news          /insights.html 301
+/blogs/news/*        /insights.html 301
+/collections/all     /              301
+/collections/*       /              301
+/products/*          /              301
+/cart                /              301

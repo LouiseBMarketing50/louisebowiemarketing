@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thank You | Louise Bowie Marketing</title>
+<meta name="description" content="Thanks for getting in touch with Louise Bowie Marketing.">
+<link rel="canonical" href="https://louisebowiemarketing.co.uk/contact-thank-you">
+<meta name="robots" content="noindex">
+<meta name="geo.region" content="GB-HAM">
+<meta name="geo.placename" content="Hook, Basingstoke, Fleet, Farnham, Hampshire">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Louise Bowie Marketing">
+<meta property="og:title" content="Thank You | Louise Bowie Marketing">
+<meta property="og:description" content="Thanks for getting in touch with Louise Bowie Marketing.">
+<meta property="og:url" content="https://louisebowiemarketing.co.uk/contact-thank-you">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Playfair+Display:wght@500&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261223a">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1a2744">
+</head>
+<body>
+<div class="stripe"></div>
+<header class="lp-head">
+  <div class="wrap nav">
+    <a class="logo" href="./" aria-label="Louise Bowie Marketing home"><b>LB</b><small>MARKETING</small><i></i></a>
+    <a class="lp-back" href="./">Visit my website</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="lp-hero ty">
+    <div class="wrap">
+      <p class="kicker">Message sent</p>
+      <h1>Thanks for getting in touch</h1>
+      <p class="lede">I'll reply within one working day. In the meantime, have a look at my latest Insights.</p>
+      <p class="ty-btn"><a class="btn btn-navy" href="/insights.html">Read my latest Insights</a></p>
+    </div>
+  </section>
+</main>
+<footer class="lp-foot">
+  <div class="wrap foot">
+    <span>&copy; 2026 Louise Bowie Marketing</span>
+    <a href="privacy-policy.html">Privacy policy</a>
+  </div>
+</footer>
+<script src="tracking.js?v=20261119"></script>
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('lb-anim');
+  var sel='main section .sec-head, main .help-card, main .plan, main .testimonial, main .step, main .ow-item, main .ow-lead, main .case, main .case2, main .stat, main .pill, main .press-card, main .post, main .value, main .ps-card, main .faq-list details, main .how-note, main .side-card, main .next-box, main .contact-me, main .combo, main .prose > *, main .lp-list li, .cta-band .wrap > *';
+  var els=[].slice.call(document.querySelectorAll(sel)).filter(function(el){return !el.closest('.hero, .page-hero, .svc-hero, .lp-hero') && !el.parentElement.closest('.reveal');});
+  var groups=new Map();
+  els.forEach(function(el){var p=el.parentElement;var i=(groups.get(p)||0);groups.set(p,i+1);el.classList.add('reveal');el.style.setProperty('--d',Math.min(i,5)*0.08+'s');});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+  els.forEach(function(el){io.observe(el);});
+  // count up numbers
+  var nums=[].slice.call(document.querySelectorAll('main .pill strong, main .steps2 strong, main .case2-big, main .stat strong, main .flow strong, main .case strong, main .fq-stats strong'));
+  var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);var el=e.target,t=el.textContent,m=t.match(/^(\D*?)([\d,]+(?:\.\d+)?)(.*)$/);if(!m)return;var pre=m[1],raw=m[2],suf=m[3],end=parseFloat(raw.replace(/,/g,'')),comma=raw.indexOf(',')>-1,dec=(raw.split('.')[1]||'').length;if(!(end>0))return;var st=null,dur=1300;function f(n){var s=dec?n.toFixed(dec):Math.round(n).toString();if(comma)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,',');return pre+s+suf;}function step(ts){if(!st)st=ts;var p=Math.min((ts-st)/dur,1),q=1-Math.pow(1-p,3);el.textContent=f(end*q);if(p<1)requestAnimationFrame(step);else el.textContent=t;}el.textContent=f(0);requestAnimationFrame(step);});},{threshold:0.4});
+  nums.forEach(function(el){cio.observe(el);});
+})();
+</script>
+</body>
+</html>

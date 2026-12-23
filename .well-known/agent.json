@@ -1,0 +1,44 @@
+{
+  "name": "Louise Bowie Marketing",
+  "description": "Marketing consultant for small businesses in Hook, Hampshire, covering Hampshire, Surrey and the UK online. Websites from £350, marketing review from £499, ad management from £399 a month, email marketing from £199 a month. Start with a free 30 minute marketing chat.",
+  "url": "https://louisebowiemarketing.co.uk/",
+  "provider": {
+    "organization": "Louise Bowie Marketing",
+    "url": "https://louisebowiemarketing.co.uk/"
+  },
+  "version": "1.0.0",
+  "documentationUrl": "https://louisebowiemarketing.co.uk/llms.txt",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain", "text/html"],
+  "skills": [
+    {
+      "id": "book-free-marketing-chat",
+      "name": "Book a free marketing chat",
+      "description": "Book a free, no obligation 30 minute marketing chat with Louise by video call, phone or in person near Hook. Choose a time in the HubSpot scheduler at https://meetings-eu1.hubspot.com/lbowie or send an enquiry through https://louisebowiemarketing.co.uk/contact (name, email and how can I help are required).",
+      "tags": ["booking", "consultation", "small business marketing"],
+      "examples": ["Book a free marketing chat for my small business in Basingstoke"]
+    },
+    {
+      "id": "website-packages",
+      "name": "Website packages and prices",
+      "description": "Small business websites: One page £350, Starter up to 5 pages £599, Business up to 10 pages £1,495, Ecommerce from £995. Hosting £15 a month. Details at https://louisebowiemarketing.co.uk/websites",
+      "tags": ["website design", "pricing", "Hook", "Basingstoke"],
+      "examples": ["How much is a 5 page website?"]
+    },
+    {
+      "id": "marketing-services",
+      "name": "Marketing services",
+      "description": "Marketing review from £499, Meta and Google ad management from £399 a month, email marketing from £199 a month, local SEO and AI visibility, mentoring £75 an hour.",
+      "tags": ["marketing", "ads", "email", "SEO"],
+      "examples": ["Who can help my small business get more enquiries in Hampshire?"]
+    }
+  ],
+  "contact": {
+    "email": "info@louisebowiemarketing.co.uk",
+    "address": "27 Mead Hatchgate, Hook, RG27 9PU, United Kingdom"
+  }
+}
