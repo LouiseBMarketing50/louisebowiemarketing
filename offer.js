@@ -1,7 +1,7 @@
 /* Launch offer pop up: shows once (then rests for 7 days), after the cookie choice, 6s in or halfway down the page.
-   The offer, its banners and this pop up all switch off automatically after 31 December 2026. */
+   The offer, its banners and this pop up all switch off automatically after 31 January 2027. */
 (function () {
-  var END = new Date('2026-12-31T23:59:59');
+  var END = new Date('2027-01-31T23:59:59');
   var now = new Date();
   document.querySelectorAll('[data-offer-ends]').forEach(function (el) {
     if (now > new Date(el.getAttribute('data-offer-ends') + 'T23:59:59')) el.classList.add('is-over');
@@ -26,9 +26,9 @@
     wrap.innerHTML =
       '<div class="offer-card" role="dialog" aria-modal="true" aria-labelledby="offer-h">' +
       '<button class="offer-x" type="button" aria-label="Close">&times;</button>' +
-      '<p class="offer-badge">Offer ends 31 December</p>' +
+      '<p class="offer-badge">Offer ends 31 January</p>' +
       '<h2 id="offer-h">A Starter website for <span>£399</span></h2>' +
-      '<p class="offer-sub">For my first 5 websites booked by 31 December 2026, saving you £200. After that, Starter websites are £599.' + (daysLeft <= 31 ? ' <b>Only ' + daysLeft + (daysLeft === 1 ? ' day' : ' days') + ' left.</b>' : '') + '</p>' +
+      '<p class="offer-sub">For my first 5 websites booked by 31 January 2027, saving you £200. After that, Starter websites are £599.' + (daysLeft <= 31 ? ' <b>Only ' + daysLeft + (daysLeft === 1 ? ' day' : ' days') + ' left.</b>' : '') + '</p>' +
       '<ul><li>' + tick + 'Up to 5 pages, with the copy written for you</li><li>' + tick + 'Local SEO and Google Business Profile setup</li><li>' + tick + 'Fast, mobile friendly design</li></ul>' +
       '<div class="offer-btns"><a class="btn offer-go" href="' + (location.pathname.indexOf('/insights/') > -1 ? '../' : '') + 'websites.html#packages">See the packages</a>' +
       '<a class="btn offer-book" href="https://meetings-eu1.hubspot.com/lbowie" target="_blank" rel="noopener" data-book="1">Book a call</a></div>' +
