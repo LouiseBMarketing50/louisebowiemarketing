@@ -1461,3 +1461,21 @@ a.loc-card:hover{border-color:var(--pink)}
 .loc-towns li{background:#fff;border:2px solid #eceef4;border-radius:999px;padding:8px 16px;font-weight:500;color:var(--navy)}
 .loc-areas{background:#f7f8fb}
 @media (max-width:760px){.loc-grid{grid-template-columns:1fr}}
+/* case studies */
+.cs-stats{list-style:none;padding:0;margin:28px auto 8px;max-width:980px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cs-stats li{background:var(--navy);color:#fff;border-radius:16px;padding:20px}
+.cs-stats strong{display:block;font-family:var(--display);font-size:clamp(26px,3vw,34px);font-weight:800;color:#f9a8d4;letter-spacing:-.02em}
+.cs-stats span{font-size:15px;line-height:1.4;color:#dfe3ee}
+.cs-quote{margin:28px 0;border-left:4px solid var(--pink);padding:4px 0 4px 20px}
+.cs-quote p{font-size:20px;line-height:1.5;color:var(--navy);margin:0}
+.cs-quote cite{display:block;margin-top:8px;font-style:normal;font-size:15px;color:#5c6478}
+.cs-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
+.cs-card{display:grid;grid-template-columns:200px minmax(0,1fr);background:#fff;border:2px solid #eceef4;border-radius:18px;overflow:hidden;text-decoration:none;color:var(--navy)}
+.cs-card:hover{border-color:var(--pink)}
+.cs-card img{width:100%;height:100%;object-fit:cover}
+.cs-card div{padding:22px}
+.cs-card h3{margin:4px 0 8px;font-size:21px}
+.cs-card p{margin:0;font-size:15.5px;line-height:1.5;color:#4a5470}
+.cs-card em{display:block;margin-top:12px;font-style:normal;font-weight:700;color:var(--pink-ink,#c2367f)}
+.cs-card .t{font-size:14px;font-weight:600;color:var(--pink-ink,#c2367f)}
+@media (max-width:760px){.cs-stats{grid-template-columns:1fr 1fr}.cs-list{grid-template-columns:1fr}.cs-card{grid-template-columns:1fr}.cs-card img{height:180px}}
