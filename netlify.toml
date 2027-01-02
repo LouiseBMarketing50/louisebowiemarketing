@@ -1,0 +1,5 @@
+# Netlify runs the site safety check before every update.
+# If it fails, the update is blocked and the current live site stays as it is.
+[build]
+  publish = "."
+  command = "node scripts/check-site.js"
