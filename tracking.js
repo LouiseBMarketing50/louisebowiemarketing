@@ -1,9 +1,10 @@
-/* Meta Pixel for every page of the site.
+/* Google Analytics 4 and Meta Pixel for every page of the site.
    Loads only after the visitor accepts cookies (as the privacy policy says),
    and only on the live site, so previews never send data to Meta.
    A page can fire an extra event by setting data-px-event on <body>, e.g. data-px-event="Lead". */
 (function () {
   var PIXEL_ID = '2830737367197134';
+  var GA_ID = 'G-MGDXBCYM90';
   var KEY = 'lb-cookie-choice';
   var live = /louisebowiemarketing\.co\.uk$|netlify\.app$/.test(location.hostname);
   var me = document.currentScript && document.currentScript.src;
@@ -13,6 +14,30 @@
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function sget(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
   function sset(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+
+  function ga() {
+    if (!live || window.__lbGa) return;
+    window.__lbGa = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    var t = document.createElement('script'); t.async = true;
+    t.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(t);
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    // Conversion pages: fire once per visit to the thank you page
+    var ev = document.body.getAttribute('data-px-event');
+    if (ev) {
+      var once = 'lb-ga-' + ev + '-' + location.pathname;
+      if (!sget(once)) {
+        gtag('event', 'generate_lead', { lead_source: document.body.getAttribute('data-px-name') || location.pathname });
+        sset(once, '1');
+      }
+    }
+  }
+
+  function tags() { ga(); pixel(); }
 
   function pixel() {
     if (!live || window.__lbPixel) return;
@@ -55,19 +80,21 @@
       if (!c) return;
       set(KEY, c);
       box.remove();
-      if (c === 'granted') pixel();
+      if (c === 'granted') tags();
     });
   }
 
   // Clicks on any "Book a free chat" button count as a Contact in Meta
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-book]');
-    if (a && window.__lbPixel && window.fbq) fbq('track', 'Contact', { content_name: 'Book a chat click' });
+    if (!a) return;
+    if (window.__lbPixel && window.fbq) fbq('track', 'Contact', { content_name: 'Book a chat click' });
+    if (window.__lbGa && window.gtag) gtag('event', 'book_chat_click', { link_text: (a.textContent || '').trim().slice(0, 60), page: location.pathname });
   });
 
   function start() {
     var choice = get(KEY);
-    if (choice && choice !== 'denied') pixel();
+    if (choice && choice !== 'denied') tags();
     else if (!choice) banner();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
