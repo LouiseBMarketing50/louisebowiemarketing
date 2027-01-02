@@ -3,8 +3,10 @@
    and only on the live site, so previews never send data to Meta.
    A page can fire an extra event by setting data-px-event on <body>, e.g. data-px-event="Lead". */
 (function () {
-  var PIXEL_ID = '2830737367197134';
-  var GA_ID = 'G-MGDXBCYM90';
+  var PIXEL_ID = '1922202691800088';   // "Correct Louise Bowie Marketing's pixel" in Meta Events Manager
+  var GA_ID = 'G-MGDXBCYM90';          // Google Analytics
+  var ADS_ID = 'AW-574204180';         // Google Ads
+  var ADS_LEAD_LABEL = '_Y6xCNDQmKIdEJTS5pEC'; // Google Ads lead conversion
   var KEY = 'lb-cookie-choice';
   var live = /louisebowiemarketing\.co\.uk$|netlify\.app$/.test(location.hostname);
   var me = document.currentScript && document.currentScript.src;
@@ -20,18 +22,21 @@
     window.__lbGa = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { dataLayer.push(arguments); };
-    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    // only runs after the visitor accepts cookies, so consent is granted
+    gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
     var t = document.createElement('script'); t.async = true;
     t.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
     document.head.appendChild(t);
     gtag('js', new Date());
     gtag('config', GA_ID);
+    gtag('config', ADS_ID);
     // Conversion pages: fire once per visit to the thank you page
     var ev = document.body.getAttribute('data-px-event');
     if (ev) {
       var once = 'lb-ga-' + ev + '-' + location.pathname;
       if (!sget(once)) {
         gtag('event', 'generate_lead', { lead_source: document.body.getAttribute('data-px-name') || location.pathname });
+        gtag('event', 'conversion', { send_to: ADS_ID + '/' + ADS_LEAD_LABEL });
         sset(once, '1');
       }
     }
@@ -91,6 +96,14 @@
     if (window.__lbPixel && window.fbq) fbq('track', 'Contact', { content_name: 'Book a chat click' });
     if (window.__lbGa && window.gtag) gtag('event', 'book_chat_click', { link_text: (a.textContent || '').trim().slice(0, 60), page: location.pathname });
   });
+
+  // Newsletter sign ups
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!f || f.getAttribute('name') !== 'newsletter') return;
+    if (window.__lbPixel && window.fbq) fbq('track', 'CompleteRegistration', { content_name: 'Newsletter' });
+    if (window.__lbGa && window.gtag) gtag('event', 'sign_up', { method: 'newsletter' });
+  }, true);
 
   function start() {
     var choice = get(KEY);
